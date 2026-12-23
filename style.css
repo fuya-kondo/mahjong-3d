@@ -57,6 +57,7 @@ main:not([data-hud]):has(#analysis:not([hidden]) #machineInfo:not([hidden])) #pa
 #result.multiple #yaku span:not([hidden]), #result.multiple.measuring #yaku span {
   display: grid; grid-template-columns: 3em 1fr auto; flex-basis: 100%; align-items: baseline;
 }
+#ruling { color: #a8e3d7; line-height: 1.5; }
 #yaku small, #award { color: #a8c6be; font-size: 12px; }
 #summary { border-top: 1px solid #d1b27647; padding-top: 7px; flex-wrap: wrap; white-space: nowrap; }
 #points { font-size: 25px; letter-spacing: .02em; line-height: 1.35; }
