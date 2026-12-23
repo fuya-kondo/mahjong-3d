@@ -49,6 +49,8 @@ main:not([data-hud]):has(#analysis:not([hidden]) #machineInfo:not([hidden])) #pa
   display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
 }
 #method { font: 650 18px/1.45 "Yu Mincho", serif; letter-spacing: .08em; }
+.result-head { flex-wrap: wrap; row-gap: 0; }
+#value { margin-left: auto; }
 #value, #points { color: #f2cc85; }
 #yaku { margin-block: 8px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
 #yaku span { white-space: nowrap; }
