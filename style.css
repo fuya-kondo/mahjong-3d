@@ -669,14 +669,21 @@ main {
   #award:empty { display: none; }
 }
 /* Reserve a column or a row only when both the table and the panel fit. */
-@container (orientation: portrait) and (height < 660px) {
+@container (height < 660px) and ((orientation: portrait) or (width < 350px)) {
   #analysis:not([hidden]) {
     top: auto; bottom: calc(var(--bottom) + var(--rows) + 10px);
     max-height: min(38dvh, calc(100dvh - var(--top) - var(--bottom) - var(--rows) - 70px));
   }
-  main:not([data-hud]):has(#analysis:not([hidden]) #compareInfo:not([hidden])) :is(canvas,#passageOverlay) {
-    top: calc(var(--top) + 62px);
-    height: max(100px,calc(62dvh - var(--top) - var(--bottom) - var(--rows) - 80px));
+  main:not([data-hud]):has(#analysis:not([hidden]) #compareInfo:not([hidden])) {
+    & > * {
+      --space: calc(100dvh - var(--top) - var(--bottom) - var(--rows) - 80px);
+      --list-height: min(38dvh, var(--space) * .58);
+    }
+    & #analysis { max-height: var(--list-height); }
+    & canvas {
+      top: calc(var(--top) + 62px);
+      height: calc(var(--space) - var(--list-height));
+    }
   }
 }
 @container (height < 660px) {
@@ -711,6 +718,28 @@ main {
   #analysis:not([hidden]) {
     width: min(306px,100cqw - 152px); left: auto; right: var(--right);
     max-height: calc(100dvh - var(--top) - var(--bottom) - 120px);
+  }
+}
+/* Reserve the strip between the status and both control rows. Even a
+   narrow landscape comparison must leave the rightmost meld visible. */
+@container (orientation: landscape) and (350px <= width < 540px) {
+  main:not([data-hud]):has(#analysis:not([hidden]) #compareInfo:not([hidden])) {
+    & > * { --list-width: clamp(260px,100cqw - 152px,270px); }
+    & #analysis { width: var(--list-width); left: auto; right: var(--right); }
+    & canvas {
+      top: calc(var(--top) + 62px);
+      width: calc(100% - var(--right) - var(--list-width) - 8px);
+      height: calc(100% - var(--top) - var(--bottom) - var(--rows) - 72px);
+    }
+  }
+}
+/* With two full-width docks, scroll the tabs with the list instead of
+   squeezing the previous/next buttons into a fraction of a row. */
+@container (width < 400px) and (height < 494px) {
+  #analysis:not([hidden]):has(#compareInfo:not([hidden])) {
+    overflow-y: auto; scrollbar-width: thin; scrollbar-color: #607774 transparent; overscroll-behavior: contain;
+    & #inspection, & #inspection > div { gap: 2px; }
+    & #analysisBody { overflow: visible; flex: none; }
   }
 }
 @media (max-height: 350px) {
