@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d11">
+  <title>3D 麻雀卓 | AI自動対局</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <canvas id="table" aria-label="3D麻雀卓の自動対局。ドラッグで視点移動、ホイールまたはピンチで拡大縮小できます。"></canvas>
+    <div id="passageOverlay" aria-hidden="true"><span id="passageMark" hidden></span></div>
+    <span id="machineError" class="sr-only" role="alert"></span>
+    <section id="result" hidden aria-label="精算結果" aria-live="polite">
+      <div id="resultRule"></div>
+      <div class="result-head"><strong id="method"></strong><span id="value"></span></div>
+      <div id="yaku"></div>
+      <div id="summary">
+        <strong id="points"></strong><span id="award"></span>
+        <span id="breakdown"></span>
+      </div>
+    </section>
+    <div id="playback" hidden>
+      <div id="progress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 6v12M16 6v12"/><path class="play" d="M7 5l11 7-11 7z"/></svg>
+        <output id="stage" aria-live="off"></output>
+        <button id="reviewWalls" type="button" hidden>完成した牌山を見る</button>
+      </div>
+      <div id="graphics" class="dock" role="group" aria-label="表示・打ち方・設定">
+        <button id="displayOptions" type="button" data-popup hidden aria-label="表示モード" title="表示モード（Hで完全非表示・復帰）" aria-expanded="false" aria-controls="displayMenu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>表示</span>
+        </button>
+        <section id="displayMenu" class="optionsPanel" aria-label="表示モード" hidden>
+          <button type="button" id="showNormal" aria-current="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 8h5m6 0h1M6 16h5m4 0h3"/></svg>
+            通常
+            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+          </button>
+          <button type="button" id="showSimple">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 12v4l3-2Z"/></svg>
+            <span>シンプル<small>再生ボタンと結果を表示</small></span>
+          </button>
+          <button type="button" id="hideUI" aria-keyshortcuts="H">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg>
+            <span>完全非表示<small>卓だけを表示</small></span><kbd>H</kbd>
+          </button>
+          <button type="button" id="inspect" aria-controls="analysis" aria-expanded="false" aria-keyshortcuts="D">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-5m7 5V5m7 14V9"/></svg>
+            <span>検証<small>対局・卓内・性能</small></span><kbd>D</kbd>
+          </button>
+          <p>卓をタップすると元の表示に戻ります</p>
+        </section>
+        <button type="button" id="editStyles" data-popup aria-controls="styleMenu" aria-expanded="false" title="席ごとの打ち方を設定">打ち方</button>
+        <section id="styleMenu" class="optionsPanel" hidden aria-label="席ごとの打ち方">
+          <div id="styleEditor" data-keep-open>
+            <div id="styleTabs" role="group" aria-label="設定する内容" hidden>
+              <button type="button" id="motionTab" aria-pressed="true">所作・音</button>
+              <button type="button" id="strategyTab" aria-pressed="false">雀風</button>
+            </div>
+            <label id="sameDealOption" hidden><input type="checkbox" id="sameDeal">今の配牌をもう一度使う</label>
+            <div id="styleSeats" role="group" aria-label="設定する席"></div>
+            <div class="styleHeadline" id="motionHeading">
+              <strong>所作・音</strong>
+              <label><input type="checkbox" id="compareStandard">全席を標準で比較</label>
+            </div>
+            <fieldset id="seatFields">
+              <legend class="sr-only" id="seatTitle"></legend>
+              <label class="styleLine">基本型
+                <select id="seatType">
+                  <option value="-">標準</option>
+                  <option value="a">A　素早く切る</option>
+                  <option value="b">B　間を置いて切る</option>
+                  <option value="c">C　高く持ち上げる</option>
+                  <option value="d">D　弧を描いて運ぶ</option>
+                </select>
+              </label>
+              <label class="styleLine">強さ
+                <span class="strengthTrack"><input id="seatStrength" type="range" min="0" max="100" step="1"><output id="strengthValue" for="seatStrength"></output></span>
+              </label>
+              <div class="styleLine">
+                <label for="seatHand">利き手</label>
+                <div class="styleHand">
+                  <select id="seatHand"><option value="r">右</option><option value="l">左</option></select>
+                  <label><input type="checkbox" id="seatLock">一括変更から除く</label>
+                </div>
+              </div>
+              <details id="actionStyles">
+                <summary>動作と音を個別に指定<span id="overrideCount"></span></summary>
+                <div id="styleOverrides"></div>
+                <button type="button" id="clearOverrides">この席の個別指定を解除</button>
+              </details>
+              <div class="stylePresets">
+                <button type="button" id="assignStyles">東から A〜D を割り当て</button>
+                <button type="button" id="resetStyles">標準に戻す</button>
+              </div>
+            </fieldset>
+            <div id="strategyFields" hidden>
+              <label class="styleLine">雀風
+                <select id="strategyType"><option value="classic">従来のAI</option></select>
+              </label>
+              <p id="strategyHint"></p>
+              <div class="stylePresets">
+                <button type="button" id="assignStrategies">4タイプを割り当て</button>
+                <button type="button" id="resetStrategies">全席を従来に</button>
+              </div>
+              <details id="strategyDetail">
+                <summary>判断の重みを調整<span id="strategyCount"></span></summary>
+                <p>50が標準です。数値を上げるほど、その項目を重視します。</p>
+                <div id="strategyWeights"></div>
+                <button type="button" id="restoreValues">基本値に戻す</button>
+              </details>
+              <label class="styleLine">複製元
+                <select id="copyStrategy" aria-label="別の席の雀風をこの席に複製"></select>
+              </label>
+              <div class="strategyRow">
+                <button type="button" id="saveStrategy">この席を保存</button>
+                <button type="button" id="loadStrategy">保存を読み込む</button>
+              </div>
+              <p id="strategyNote" role="status"></p>
+            </div>
+            <p id="styleHelp"></p>
+          </div>
+          <div class="styleActions">
+            <button id="cancelStyles" type="button">キャンセル</button>
+            <button id="applyStyles" type="button">この局を再生</button>
+          </div>
+        </section>
+      </div>
+      <section id="analysis" hidden aria-label="検証">
+        <div id="inspection">
+          <div role="group" aria-label="検証項目">
+            <button type="button" aria-controls="gameInfo" aria-pressed="true">対局</button>
+            <button type="button" id="compareDecisions" aria-controls="compareInfo" aria-pressed="false" disabled>比較</button>
+            <button type="button" aria-controls="machineInfo" aria-pressed="false">卓内</button>
+            <button type="button" aria-controls="performanceInfo" aria-pressed="false">性能</button>
+          </div>
+          <button id="closeInspection" type="button" aria-label="検証を閉じる" title="検証を閉じる（Esc）">×</button>
+        </div>
+        <div id="analysisBody">
+          <section id="compareInfo" aria-label="雀風による判断の比較" hidden>
+            <div id="decisionNav">
+              <button type="button" id="earlierDecision" aria-label="前の判断">‹</button>
+              <select id="decisionList" aria-label="比較する判断"></select>
+              <button type="button" id="laterDecision" aria-label="次の判断">›</button>
+            </div>
+            <div id="actualDecision"></div>
+            <div class="compareHeading">同じ局面での試算</div>
+            <div id="strategyLines"></div>
+            <details id="reviewHand">
+              <summary>判断時の手牌と条件</summary>
+              <div></div>
+            </details>
+          </section>
+          <section id="machineInfo" aria-label="卓内" hidden>
+            <span id="machineAnnouncement" class="sr-only" role="status"></span>
+            <output id="inventory" aria-live="off"></output>
+            <label class="interior"><input type="checkbox" checked id="skeleton">透視</label>
+            <details>
+              <summary>機構別の調整</summary>
+              <div id="mechanism">
+                <select id="detail" aria-label="表示する内部機構">
+                  <option value="all">全機構</option>
+                  <option value="drum">回転盤のみ</option>
+                  <option value="pickup">吸着ローラー</option>
+                  <option value="convey">搬送ベルト</option>
+                  <option value="stack">積み上げ部</option>
+                </select>
+                <label>天板 <input type="range" id="opacity" aria-label="天板の透過度" min="0" max="100" step="10" value="100"></label>
+                <label>外装 <input type="range" id="shellFade" aria-label="外装の透過度" min="0" max="100" step="10" value="54"></label>
+                <label>機構 <input type="range" id="partsFade" aria-label="内部機構の透過度" min="0" max="100" step="10" value="0"></label>
+              </div>
+            </details>
+          </section>
+          <section id="gameInfo" aria-label="対局">
+            <header><strong id="seat">配牌中</strong><span id="remaining"></span></header>
+            <div id="ruleInfo"></div>
+            <div id="decision"></div>
+            <div id="meldInfo"></div>
+            <table hidden>
+              <thead><tr><th>打牌候補</th><th>向聴数</th><th>受け入れ</th></tr></thead>
+              <tbody id="choices"></tbody>
+            </table>
+            <div id="outcome"></div>
+            <button type="button" id="seats" aria-expanded="true" aria-controls="players">全席の点数と状態</button>
+            <div id="players"></div>
+          </section>
+          <section id="performanceInfo" aria-label="性能" hidden>
+            <strong id="frameRate">停止中</strong>
+            <div id="frameSize"></div>
+            <p>直近約1秒の描画回数と平均描画間隔です。</p>
+            <a href="?bench=1" target="_blank" rel="noopener">別の局で詳細を計測 ↗</a>
+          </section>
+        </div>
+        <button type="button" id="leaveComparison" hidden>元の対局に戻る</button>
+      </section>
+      <div id="transport" class="dock" role="group" aria-label="対局の再生操作">
+        <button id="play" type="button" aria-label="一時停止" aria-keyshortcuts="Space" title="一時停止">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+            <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+            <path class="play" d="M6 3l14 9-14 9z"/>
+          </svg>
+        </button>
+        <button id="step" type="button" aria-label="次の動作まで再生" aria-keyshortcuts="ArrowRight" title="次の動作まで再生（→）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7z"/></svg>
+        </button>
+        <select id="speed" aria-label="通常の再生速度" title="通常の再生速度">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+        <button id="slow" type="button" disabled aria-label="スロー" aria-pressed="false" title="再生中のみ、押している間は0.25倍速（Shift）">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 1 0 20M8 3 6 4M3.5 7 2.6 9M2.2 13l.5 2M5 18.8 7 20.5"/>
+            <path d="M10 8v8l6-4z" fill="currentColor"/>
+          </svg>
+          スロー
+        </button>
+        <div id="playExtras">
+          <div id="audioControls">
+            <button type="button" id="sound" aria-label="音声出力" title="音を出す" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+                <path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+              </svg>
+            </button>
+            <button type="button" id="soundOptions" data-popup aria-label="音量と発声の設定" title="音量と発声の設定" aria-expanded="false" aria-controls="mixer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+            <section id="mixer" class="optionsPanel" aria-label="音の設定" hidden>
+              <label>音量 <input id="volume" type="range" min="0" max="100" value="0" step="1"></label>
+              <output id="loudness" for="volume" aria-live="off">0%</output>
+              <label><input type="checkbox" id="speech" checked> リーチ・ポン・チー・カン・ロン・ツモの発声</label>
+              <button id="audioDetails" type="button" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v8m0 4v6m7-18v3m0 4v11m7-18v10m0 4v4M2 13h6m1-5h6m1 7h6"/></svg>
+                音の種類別に調整
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <span id="audioError" role="status" hidden>音を再生できません。もう一度お試しください。</span>
+              <span id="audioTemporary" role="status" hidden>保存できないため、今回のみ有効です。</span>
+            </section>
+          </div>
+          <button id="playOptions" type="button" data-popup aria-expanded="false" aria-controls="playMenu" title="再生メニュー" aria-label="再生メニュー">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+              <circle cx="5" cy="12" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="19" cy="12" r="1.25"/>
+            </svg>
+          </button>
+          <section id="playMenu" class="optionsPanel" aria-label="再生メニュー" hidden>
+            <div id="conditions"><strong id="currentGame"></strong><span id="currentStart"></span></div>
+            <button id="restart" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5L8 12l11 7z"/></svg>
+              <span>最初から再生</span>
+            </button>
+            <button id="copyScene" type="button" data-keep-open>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 1-3 3a4.25 4.25 0 0 0 6 6l3-3m2-2 3-3a4.25 4.25 0 0 0-6-6l-3 3"/></svg>
+              <span id="linkStatus" role="status">この条件のリンクをコピー</span>
+            </button>
+            <input id="sceneLink" type="text" aria-label="再生条件のリンク" readonly hidden>
+            <button id="shuffle" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3M14 9q2-3 5-3h2m-3-3 3 3-3 3"/></svg>
+              新しい配牌で待機
+            </button>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="camera" class="dock" role="group" aria-label="カメラ操作" hidden>
+      <div class="lenses">
+        <select id="viewMode" aria-label="視点の選択" title="視点の選択">
+          <optgroup label="自動演出">
+            <option value="broadcast">中継</option>
+            <option value="cinema">シネマ</option>
+            <option value="follow">手番追従</option>
+          </optgroup>
+          <optgroup label="固定視点">
+            <option value="top">俯瞰</option>
+            <option value="seat">席目線</option>
+            <option value="hand">手牌</option>
+            <option value="river">河</option>
+          </optgroup>
+          <option value="manual">自由視点</option>
+        </select>
+        <select id="viewSeat" aria-label="見る席" title="見る席" hidden>
+          <option value="east">東家</option>
+          <option value="south">南家</option>
+          <option value="west">西家</option>
+          <option value="north">北家</option>
+        </select>
+      </div>
+      <button id="director" type="button" aria-label="自動カメラ" title="自動演出を止めて自由視点へ" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="6" width="14" height="12" rx="3"/>
+          <path d="M16 10l6-4v12l-6-4z"/>
+          <path class="auto" d="M7.5 9.5l4 2.5-4 2.5z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button id="cameraOptions" type="button" data-popup aria-expanded="false" aria-controls="cameraMenu" title="カメラ調整" aria-label="カメラ調整">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+      </button>
+      <section id="cameraMenu" class="optionsPanel" aria-label="カメラ調整" hidden>
+        <div class="cameraMoves">
+          <button id="orbit" type="button" aria-label="自動旋回" title="自動旋回" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6C6.2 6 2 8.5 2 12s4.2 6 10 6 10-2.5 10-6c0-1.5-.9-2.8-2.4-3.8M9 3l3 3-3 3"/>
+              <circle cx="12" cy="12" r="1.6" stroke="none" fill="currentColor"/>
+            </svg>
+            自動旋回
+          </button>
+          <button id="reset" type="button" aria-label="視点リセット" title="初期視点に戻す">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4v6h6M3.4 10a8.6 8.6 0 1 1 .7 6.1"/>
+            </svg>
+            視点リセット
+          </button>
+        </div>
+        <label class="interiorSwitch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          卓内の透視 <small>洗牌・牌山形成時</small>
+          <input id="cameraInterior" type="checkbox" role="switch" checked>
+        </label>
+        <div id="favoriteViews" role="group" aria-label="お気に入り視点">
+          <div class="favoriteHeading">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/></svg>
+            お気に入り
+            <button id="saveView" type="button">＋ 今の視点を保存</button>
+          </div>
+          <div id="savedViews"></div>
+          <div id="favoriteStatus" role="status"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="displayState" open aria-labelledby="displayTitle" aria-describedby="displayHint">
+    <div class="preview" role="img" aria-label="麻雀卓の表示例"></div>
+    <div class="tiles" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div role="status">
+      <h1 id="displayTitle">麻雀卓を準備しています</h1>
+      <p id="displayHint"></p>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <button id="retry" hidden>最低画質で再読み込み</button>
+    <noscript>3D表示にはJavaScriptが必要です。</noscript>
+  </dialog>
+  <script defer src="./dist/table.js" onerror="document.getElementById('displayState').className='failed';document.getElementById('displayTitle').textContent='dist/table.js を読み込めません。ファイルの配置を確認してください。'"></script>
+</body>
+</html>
