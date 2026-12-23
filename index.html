@@ -255,6 +255,12 @@
             <div id="regularOptions" hidden>
               <label for="regularRule">競技ルール</label>
               <select id="regularRule" aria-describedby="ruleSummary"></select>
+              <label id="dealChoice" hidden>配牌方法
+                <select id="regularDeal">
+                  <option value="full">手配り（サイコロ）</option>
+                  <option value="auto">自動配牌</option>
+                </select>
+              </label>
               <span id="ruleSummary" aria-live="polite"></span>
               <button id="applyRule" type="button" hidden>同じ山で再生</button>
             </div>
