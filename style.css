@@ -88,16 +88,22 @@ main:not([data-hud]):has(#analysis:not([hidden]) #machineInfo:not([hidden])) #pa
   #summary { gap: 1px 5px; }
   #award, #yaku small { font-size: 10px; }
 }
-/* Leave space for the second control row even with four lines of yaku. */
-@container (orientation: landscape) and (400px <= width < 540px) and (height <= 380px) {
+/* Leave space for the extra audio row, or the single dock on short screens. */
+@container (orientation: landscape) and (width >= 400px) and (height <= 400px) {
   #result {
-    top: calc(var(--top) + 54px); padding: 4px 7px; line-height: 1.3;
+    width: 208px; top: calc(var(--top) + 54px); padding: 4px 7px; line-height: 1.3;
   }
   #yaku { margin-block: 2px; gap: 0 6px; }
-  #method { line-height: 1.3; }
+  .result-head { column-gap: 3px; }
+  #method { line-height: 1.3; letter-spacing: .02em; }
+  #result :is(#resultRule,#ruling) { line-height: 1.25; }
   #points { line-height: 1.2; }
+  /* Draw payments include the fee label before the amount. */
+  #points:not(:has(*)) { font-size: 14px; }
+  #yaku:not(:has(span)) { text-wrap: balance; }
   #summary { padding-top: 2px; }
-  #breakdown { line-height: 1.3; }
+  #breakdown { line-height: 1.3; flex-basis: auto; }
+  #award:empty { display: none; }
 }
 main:not([data-hud]):has(#inspect[aria-expanded="true"]) #result { display: none; }
 main:has(#playback[hidden]) #result { top: var(--top); }
