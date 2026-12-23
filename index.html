@@ -252,6 +252,12 @@
           </button>
           <section id="playMenu" class="optionsPanel" aria-label="再生メニュー" hidden>
             <div id="conditions"><strong id="currentGame"></strong><span id="currentStart"></span></div>
+            <div id="regularOptions" hidden>
+              <label for="regularRule">競技ルール</label>
+              <select id="regularRule" aria-describedby="ruleSummary"></select>
+              <span id="ruleSummary" aria-live="polite"></span>
+              <button id="applyRule" type="button" hidden>同じ山で再生</button>
+            </div>
             <button id="restart" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5L8 12l11 7z"/></svg>
               <span>最初から再生</span>

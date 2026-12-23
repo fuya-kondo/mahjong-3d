@@ -448,6 +448,13 @@ main {
   display: grid; padding: 6px 5px 10px; margin: 0 7px 4px;
   border-bottom: var(--edge-line); font-size: 12px; color: #b8c8c8;
 }
+#regularOptions:not([hidden]) {
+  display: grid; gap: 4px; padding: 4px 5px 10px; margin: 0 7px 4px;
+  border-bottom: var(--edge-line); font-size: 12px; color: #b8c8c8;
+}
+#regularRule { width: 100%; min-width: 0; background: #ffffff0c; border-radius: 10px; }
+#regularOptions #applyRule[hidden] { display: none; }
+#regularOptions #applyRule { background: var(--gold); color: #17232a; justify-content: center; margin-top: 4px; }
 #currentGame { color: var(--gold); font-size: 14px; }
 #mixer:not([hidden]) {
   display: grid; grid-template-columns: 1fr 40px; align-items: center;
