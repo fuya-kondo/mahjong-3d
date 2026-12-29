@@ -789,6 +789,11 @@ main {
 @container (orientation: landscape) and (400px <= width < 540px) {
   main:not([data-hud]) > * { --rows: 106px; }
   #transport { --extras-display: flex; }
+  /* Keep the left edge of the overhead table clear of the extra row. */
+  main:has(#viewMode option[value="top"]:checked) #playExtras {
+    flex-direction: column;
+    & #audioControls:after { display: none; }
+  }
   #camera { max-width: calc(var(--available) - 210px); }
   #cameraMenu { bottom: calc(100% + 66px); }
 }
@@ -799,7 +804,7 @@ main {
 }
 /* Stack playback on the left, but keep camera controls in one row
    below the active player's melds on the right. */
-@container (orientation: landscape) and (376px <= width < 740px) and (height <= 560px) {
+@container (orientation: landscape) and (340px <= width < 740px) and (height <= 560px) {
   main:has(#viewMode option[value="follow"]:checked):not([data-hud], :has(#result:not([hidden]), #result.preview, #analysis:not([hidden]))) {
     & #transport {
       display: grid; grid-template-columns: 44px 44px; gap: 0; padding: 2px;
