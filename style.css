@@ -406,6 +406,10 @@ main {
 #playerBook summary { cursor:pointer; line-height:44px; color:var(--gold); font-weight:600; }
 #playerAction { float:right; font-size:12px; font-weight:400; color:#bdcece; }
 #playerBook p { margin:5px 0 9px; padding:0; text-align:left; line-height:1.5; font-size:12px; color:#bdcece; white-space:normal; overflow-wrap:anywhere; }
+#playerCurrent { display:flex; gap:10px; align-items:baseline; margin-bottom:10px; }
+#playerCurrent strong, #playerBook label[for=playerList] { flex:none; font-size:13px; }
+#playerValues { color:#a8e3d7; white-space:normal; line-height:1.5; font-size:13px; }
+#playerBook label[for=playerList] { align-self:center; }
 #playerBook #playerNote { color:#a8e3d7; }
 #playerBook button[hidden] { display:none; }
 #playerBook button { min-height:44px; }

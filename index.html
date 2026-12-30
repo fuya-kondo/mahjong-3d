@@ -64,8 +64,13 @@
             <div id="styleSeats" role="group" aria-label="設定する席"></div>
             <details id="playerBook">
               <summary>打ち手<span id="playerAction"></span></summary>
+              <div id="playerCurrent">
+                <strong id="playerSeat"></strong>
+                <span id="playerValues"></span>
+              </div>
               <div class="playerSource">
-                <select id="playerList" aria-label="読み込む打ち手"></select>
+                <label for="playerList">読み込み元</label>
+                <select id="playerList"></select>
                 <button type="button" id="removePlayer" hidden>削除</button>
               </div>
               <p id="playerPreview"></p>
