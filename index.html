@@ -62,6 +62,37 @@
             </div>
             <label id="sameDealOption" hidden><input type="checkbox" id="sameDeal">今の配牌をもう一度使う</label>
             <div id="styleSeats" role="group" aria-label="設定する席"></div>
+            <details id="playerBook">
+              <summary>打ち手<span id="playerAction"></span></summary>
+              <div class="playerSource">
+                <select id="playerList" aria-label="読み込む打ち手"></select>
+                <button type="button" id="removePlayer" hidden>削除</button>
+              </div>
+              <p id="playerPreview"></p>
+              <div id="playerConfirm" hidden>
+                <p id="removeQuestion"></p>
+                <div class="strategyRow">
+                  <button type="button" id="keepPlayer">残す</button>
+                  <button type="button" id="confirmRemove">削除する</button>
+                </div>
+              </div>
+              <div id="playerAssign">
+                <strong id="playerTarget"></strong>
+                <div class="playerParts" role="group" aria-labelledby="playerTarget">
+                  <button type="button" id="loadBoth">両方</button>
+                  <button type="button" id="loadTactics">雀風だけ</button>
+                  <button type="button" id="loadMotion">所作だけ</button>
+                </div>
+                <div id="playerSave">
+                  <label for="playerName" id="playerSaveLabel"></label>
+                  <div class="playerSource">
+                    <input id="playerName" type="text" placeholder="打ち手の名前" maxlength="24" autocomplete="off">
+                    <button type="button" id="savePlayer">新規保存</button>
+                  </div>
+                </div>
+              </div>
+              <p id="playerNote" role="status"></p>
+            </details>
             <div class="styleHeadline" id="motionHeading">
               <strong>所作・音</strong>
               <label><input type="checkbox" id="compareStandard">全席を標準で比較</label>
@@ -116,8 +147,8 @@
                 <select id="copyStrategy" aria-label="別の席の雀風をこの席に複製"></select>
               </label>
               <div class="strategyRow">
-                <button type="button" id="saveStrategy">この席を保存</button>
-                <button type="button" id="loadStrategy">保存を読み込む</button>
+                <button type="button" id="saveStrategy">この席の雀風を保存</button>
+                <button type="button" id="loadStrategy">雀風を読み込む</button>
               </div>
               <p id="strategyNote" role="status"></p>
             </div>

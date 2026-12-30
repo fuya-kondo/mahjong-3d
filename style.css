@@ -402,6 +402,25 @@ main {
 #styleSeats button { flex-direction:column; gap:1px; height:54px; }
 #styleSeats small { font-size:12px; opacity:.86; }
 #styleEditor button[aria-pressed=true] { border-color:var(--gold); background:#edc37c20; color:var(--gold); }
+#playerBook { margin-top:5px; border-block:var(--edge-line); }
+#playerBook summary { cursor:pointer; line-height:44px; color:var(--gold); font-weight:600; }
+#playerAction { float:right; font-size:12px; font-weight:400; color:#bdcece; }
+#playerBook p { margin:5px 0 9px; padding:0; text-align:left; line-height:1.5; font-size:12px; color:#bdcece; white-space:normal; overflow-wrap:anywhere; }
+#playerBook #playerNote { color:#a8e3d7; }
+#playerBook button[hidden] { display:none; }
+#playerBook button { min-height:44px; }
+.playerParts,.playerSource { display:flex; gap:5px; margin-block:5px 9px; }
+#playerBook .playerParts button, #playerBook #playerList { flex:1; min-width:0; }
+#playerBook .playerSource button { width:auto; flex:none; padding-inline:12px; }
+#playerBook .playerSource input {
+  min-width:0; flex:1; padding:6px 9px; border:var(--edge-line); border-radius:8px;
+  cursor:text; color:#fff; background:#20282e; font-size:16px;
+}
+#playerName::placeholder { color:#abb9c3; font-size:13px; }
+#playerSave { border-top:var(--edge-line); padding-top:10px; }
+#playerSaveLabel { font-weight:600; }
+#playerBook #loadBoth, #playerBook #savePlayer { color:var(--gold); border-color:#edc37c75; background:#edc37c12; }
+#playerBook #confirmRemove { color:#ffb7a9; }
 #styleTabs:not([hidden]),.strategyRow { display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-block:5px; }
 #styleTabs button { height:40px; }
 #strategyFields { margin-top:8px; }
