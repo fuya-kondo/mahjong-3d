@@ -998,6 +998,21 @@ body:has(#quality[open]) main > :not(canvas) { visibility: hidden; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin: 0 20px; padding-block: 12px; border-bottom: 1px solid var(--line); font-weight: 600;
 }
+#quality .palettes {
+  display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 8px;
+}
+#quality [data-palette] {
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 4px;
+  --cloth: #08775f; --back: #ffbc47; --edge: #b85b06;
+}
+#quality [data-palette="blue"] { --cloth: #0b553e; --back: #68bffc; --edge: #0964bd; }
+#quality [data-palette] span {
+  background: var(--cloth); border: 1px solid #ffffff40; padding: 4px 9px 6px; border-radius: 6px;
+}
+#quality [data-palette] span::before {
+  content: ""; display: block; width: 13px; height: 15px; background: var(--back); border-radius: 2px;
+  box-shadow: 0 1px var(--edge), 0 3px #fff6e0, 0 4px 3px #0006;
+}
 #quality label small { margin-top: 2px; }
 #quality select { width: 114px; flex-shrink: 0; background: #1c2b32; }
 #quality input[type=checkbox] {
