@@ -11,6 +11,14 @@
 
 PCではフォルダ一式を展開し、WebGL 2 対応ブラウザで `index.html` を開くとオフラインでも再生できます。
 
+## 半荘と東風戦を観戦する
+
+最初は1局で終了します。Mリーグ設定の自動配牌で、画面下の **… → 対局の長さ** から [半荘](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&match=hanchan) または [東風戦](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&match=tonpu) を選べます。東風戦は東場だけを打つ本作の短縮形式です。
+
+- **同じ山で再生** で東一局から始めます。左上に局・本場・供託を表示します。
+- **… → 次の局へ進む** で今の局の精算と回収を済ませます。停止中に押すと次局の冒頭で止まります。最終局も親の和了・聴牌で連荘します。
+- 終局時は開始時の席ごとに持ち点、残った供託の配分、順位点、合計ポイントを表示します。複数局の共有リンクは東一局から再生します。
+
 ## 競技ルールを変える
 
 通常対局は[Mリーグ設定の自動配牌](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague)で始まります。25,000点持ち、赤五各1枚。東家は開門とドラ表示を確認してから第一自摸を行います。最高位戦とRMU・Aでは手配りと自動配牌を選択できます。

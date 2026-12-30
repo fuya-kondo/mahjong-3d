@@ -22,10 +22,18 @@
         <span id="breakdown"></span>
       </div>
     </section>
+    <section id="standings" hidden aria-labelledby="matchTitle" aria-live="polite">
+      <h2 id="matchTitle"></h2>
+      <table>
+        <thead><tr><th>順位</th><th>開始席</th><th>持ち点</th><th>供託</th><th>順位点</th><th>合計</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>合計は供託加算後の30,000点との差（1,000点＝1pt）に順位点を加えた値です。</p>
+    </section>
     <div id="playback" hidden>
       <div id="progress">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 6v12M16 6v12"/><path class="play" d="M7 5l11 7-11 7z"/></svg>
-        <output id="stage" aria-live="off"></output>
+        <div><span id="matchStatus" hidden></span><output id="stage" aria-live="off"></output></div>
         <button id="reviewWalls" type="button" hidden>完成した牌山を見る</button>
       </div>
       <div id="graphics" class="dock" role="group" aria-label="表示・打ち方・設定">
@@ -298,9 +306,17 @@
                   <option value="auto">自動配牌</option>
                 </select>
               </label>
+              <label id="formatChoice" hidden>対局の長さ
+                <select id="matchFormat">
+                  <option value="">1局</option>
+                  <option value="hanchan">半荘（東場・南場）</option>
+                  <option value="tonpu">東風戦（本作の短縮形式）</option>
+                </select>
+              </label>
               <span id="ruleSummary" aria-live="polite"></span>
               <button id="applyRule" type="button" hidden>同じ山で再生</button>
             </div>
+            <button id="nextHand" type="button" hidden>次の局へ進む</button>
             <button id="restart" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5L8 12l11 7z"/></svg>
               <span>最初から再生</span>
