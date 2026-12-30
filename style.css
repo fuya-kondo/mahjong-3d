@@ -10,7 +10,12 @@ main {
   inset: 0;
   display: grid;
   place-items: center;
+}
+main, #quality [data-background="standard"] span {
   background: radial-gradient(ellipse at 46% 40%, #263039 0, #11171d 50%, #05070a 90%);
+}
+main[data-backdrop="gray"], #quality [data-background="gray"] span {
+  background: radial-gradient(ellipse 66% 89% at 50% 35%, #494949 2%, #2f2f2f 44%, #171717 78%, #0c0c0c 100%);
 }
 canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; touch-action: none; cursor: grab; }
 canvas:active { cursor: grabbing; }
@@ -998,11 +1003,17 @@ body:has(#quality[open]) main > :not(canvas) { visibility: hidden; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin: 0 20px; padding-block: 12px; border-bottom: 1px solid var(--line); font-weight: 600;
 }
-#quality .palettes {
+#quality .appearance { display: grid; gap: 8px; }
+#quality .appearance [role=group] {
   display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 8px;
 }
-#quality [data-palette] {
+#quality .appearance button {
   display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 4px;
+}
+#quality [data-background] span {
+  width: 33px; height: 27px; border: 1px solid #ffffff52; border-radius: 6px;
+}
+#quality [data-palette] {
   --cloth: #08775f; --back: #ffbc47; --edge: #b85b06;
 }
 #quality [data-palette="blue"] { --cloth: #0b553e; --back: #68bffc; --edge: #0964bd; }
