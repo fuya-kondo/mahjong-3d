@@ -253,6 +253,37 @@ main {
 }
 #progress:has(#matchStatus:not([hidden])) { border-radius: 19px; }
 #playMenu #nextHand[hidden], main[data-hud="hidden"] #standings { display: none; }
+#playMenu #showMove[hidden] { display: none; }
+#playMenu #showMove { background: #edc37c1c; color: var(--gold); }
+/* Keep the original dock geometry for the camera while the modal owns input. */
+main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
+#moveDialog::backdrop { background: transparent; }
+#moveDialog[open] {
+  position: fixed; inset: auto 0 var(--bottom); margin: auto;
+  width: min(360px, var(--available)); max-width: none;
+  display: grid; grid-template-columns: 1fr 1fr 1.65fr; gap: 5px; padding: 8px;
+  border-radius: 21px; border: var(--edge-line); background: var(--panel);
+  color: #fff7e9; font: 600 13px/1.4 system-ui, sans-serif; box-shadow: 0 5px 18px #0006;
+}
+#moveDialog div {
+  grid-column: 1/-1; display: flex; align-items: center; gap: 10px; padding: 2px 9px 5px;
+}
+#moveProgress { flex: 1; min-width: 0; height: 6px; accent-color: var(--gold); }
+#moveState { color: var(--gold); }
+#moveDialog :is(button,select) {
+  width: 100%; min-width: 0; padding: 0 3px; height: 44px; border: 0; border-radius: 15px; white-space: nowrap;
+  cursor: pointer; font: inherit; text-align: center; color: inherit; background: #ffffff13; color-scheme: dark;
+}
+#moveDialog #moveBack { background: var(--gold); color: #251e12; }
+#moveDialog :disabled { opacity: .5; }
+#moveDialog button:focus-visible { outline-offset: 1px; }
+#moveDialog button:enabled:hover { filter: brightness(1.12); }
+@media (orientation: landscape) and (max-height: 500px) {
+  #moveDialog[open] { width: min(440px,var(--available)); grid-template-columns: 1.5fr 1fr 1fr 1.6fr; padding: 4px; }
+  #moveDialog div { grid-column: auto; display: grid; gap: 1px; padding: 0 6px; }
+  #moveDialog strong { display: none; }
+  #moveProgress { width: 100%; }
+}
 #playMenu #nextHand { color: var(--gold); }
 #standings {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);

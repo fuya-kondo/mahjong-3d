@@ -13,6 +13,14 @@
 
 PCではフォルダ一式を展開し、WebGL 2 対応ブラウザで `index.html` を開くとオフラインでも再生できます。
 
+## 直前の一手を見る
+
+単局の観戦中に **… → 直前の一手を見る** を押すと、打牌や鳴き、和了の流れを見返せます。[赤五萬で放銃した局の精算](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=324&camera=follow&stage=payment&speed=0.5)を開き、牌の回収が始まる前に試してみてください。
+
+見返し中は一時停止や速度変更ができ、最後で止まったら **もう一度** を押せます。途中でも **元の位置に戻る** または Esc で元の対局に戻れます。元の位置で停止していた場合はそのまま停止します。
+
+項目は通常表示で一手が確定したときに出ます。開局直後、判断比較中、複数和了や特殊流局の比較局、牌の回収以降、半荘・東風戦では表示されません。
+
 ## 半荘と東風戦を観戦する
 
 最初は1局で終了します。Mリーグ設定の自動配牌で、画面下の **… → 対局の長さ** から [半荘](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&match=hanchan) または [東風戦](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&match=tonpu) を選べます。東風戦は東場だけを打つ本作の短縮形式です。

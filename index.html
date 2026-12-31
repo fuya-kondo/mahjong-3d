@@ -311,6 +311,10 @@
             </svg>
           </button>
           <section id="playMenu" class="optionsPanel" aria-label="再生メニュー" hidden>
+            <button id="showMove" type="button" hidden aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .9 6"/><path d="M11 9l5 3-5 3z" fill="currentColor"/></svg>
+              直前の一手を見る
+            </button>
             <div id="conditions"><strong id="currentGame"></strong><span id="currentStart"></span></div>
             <div id="regularOptions" hidden>
               <label for="regularRule">競技ルール</label>
@@ -415,6 +419,12 @@
         </div>
       </section>
     </div>
+    <dialog id="moveDialog" aria-label="直前の一手">
+      <div><strong>直前の一手</strong><progress id="moveProgress" max="1" value="0" aria-label="再生位置"></progress><span id="moveState" role="status"></span></div>
+      <button id="movePlay" type="button">再生</button>
+      <select id="moveSpeed" aria-label="見返しの再生速度"></select>
+      <button id="moveBack" type="button" autofocus>元の位置に戻る</button>
+    </dialog>
   </main>
   <dialog id="resultDialog" aria-labelledby="resultTitle">
     <header>
