@@ -32,6 +32,12 @@ PCではフォルダ一式を展開し、WebGL 2 対応ブラウザで `index.ht
 
 [同じ山で和了点の違いを比べる](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&stage=payment&seed=42&rule=mleague)には、リンク先で日本プロ麻雀連盟・公式に切り替えてください。各団体の1局分の設定です。麻将連合・μリーグの開始点は仮の値です。
 
+## 聴牌を保つ判断と即立直を試す
+
+Mリーグ設定で、右上の **打ち方 → 雀風** から席とタイプを選び、**聴牌維持と即立直を重視（＋）** をオンにします。初期状態はオフです。設定した席は一向聴や聴牌を保てる打牌を探し、良形への手替わりを待つ場面では即立直を選びます。
+
+西家が九索を自摸した同じ局面で、[五萬を切って黙聴する例](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&stage=sort&rule=mleague&deal=auto&camera=follow&seed=16&strategy=v1.balance.speed.value.defense&compare=67)と[五萬で立直する例](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&stage=sort&rule=mleague&deal=auto&camera=follow&seed=16&strategy=v2.0010.balance.speed.value.defense&compare=67)を見比べられます。
+
 ## 打ち手を保存して別の席で使う
 
 右上の **打ち方 → 席 → 打ち手** から、架空の設定例を試せます。アオイは速度重視で左手、レンは守備重視で右手です。南家にアオイの **両方** を読み込み、その上にレンの **所作だけ** を読み込むと、速度重視のまま右手で打ちます。**同じ配牌で再生** を押して見比べてください。

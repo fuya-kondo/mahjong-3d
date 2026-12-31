@@ -150,6 +150,10 @@
                 <button type="button" id="assignStrategies">4タイプを割り当て</button>
                 <button type="button" id="resetStrategies">全席を従来に</button>
               </div>
+              <div id="strategyPlus" hidden>
+                <label><input id="preferReady" type="checkbox" aria-describedby="readyHint">聴牌維持と即立直を重視（＋）</label>
+                <p id="readyHint">Mリーグ設定で有効。押せるときは一向聴や聴牌を保ち、手替わりを待たずに立直します。</p>
+              </div>
               <details id="strategyDetail">
                 <summary>判断の重みを調整<span id="strategyCount"></span></summary>
                 <p>50が標準です。数値を上げるほど、その項目を重視します。</p>
@@ -191,7 +195,7 @@
               <button type="button" id="laterDecision" aria-label="次の判断">›</button>
             </div>
             <div id="actualDecision"></div>
-            <div class="compareHeading">同じ局面での試算</div>
+            <div id="compareHeading" class="compareHeading">同じ局面での試算</div>
             <div id="strategyLines"></div>
             <details id="reviewHand">
               <summary>判断時の手牌と条件</summary>
