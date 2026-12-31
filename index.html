@@ -43,6 +43,7 @@
       <div id="progress">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 6v12M16 6v12"/><path class="play" d="M7 5l11 7-11 7z"/></svg>
         <div><span id="matchStatus" hidden></span><output id="stage" aria-live="off"></output></div>
+        <span role="status" id="replayNotice" hidden></span>
         <button id="reviewWalls" type="button" hidden>完成した牌山を見る</button>
       </div>
       <div id="graphics" class="dock" role="group" aria-label="表示・打ち方・設定">
@@ -77,7 +78,7 @@
               <button type="button" id="motionTab" aria-pressed="true">所作・音</button>
               <button type="button" id="strategyTab" aria-pressed="false">雀風</button>
             </div>
-            <label id="sameDealOption" hidden><input type="checkbox" id="sameDeal">今の配牌をもう一度使う</label>
+            <label id="sameDealOption" hidden><input type="checkbox" id="sameDeal"><span id="repeatLabel">今の配牌をもう一度使う</span></label>
             <div id="styleSeats" role="group" aria-label="設定する席"></div>
             <details id="playerBook">
               <summary>打ち手<span id="playerAction"></span></summary>
@@ -179,10 +180,11 @@
               <p id="strategyNote" role="status"></p>
             </div>
             <p id="styleHelp"></p>
+            <p id="replayHint" hidden></p>
           </div>
           <div class="styleActions">
             <button id="cancelStyles" type="button">キャンセル</button>
-            <button id="applyStyles" type="button">この局を再生</button>
+            <button id="applyStyles" type="button" aria-describedby="replayHint">この局を再生</button>
           </div>
         </section>
       </div>
@@ -319,6 +321,7 @@
                   <option value="auto">自動配牌</option>
                 </select>
               </label>
+              <button id="chooseLength" type="button" data-keep-open hidden>最初から対局の長さを選ぶ</button>
               <label id="formatChoice" hidden>対局の長さ
                 <select id="matchFormat">
                   <option value="">1局</option>
@@ -327,7 +330,7 @@
                 </select>
               </label>
               <span id="ruleSummary" aria-live="polite"></span>
-              <button id="applyRule" type="button" hidden>同じ山で再生</button>
+              <button id="applyRule" type="button" hidden>条件を変えて再生</button>
             </div>
             <button id="nextHand" type="button" hidden>次の局へ進む</button>
             <button id="restart" type="button">
@@ -341,7 +344,7 @@
             <input id="sceneLink" type="text" aria-label="再生条件のリンク" readonly hidden>
             <button id="shuffle" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3M14 9q2-3 5-3h2m-3-3 3 3-3 3"/></svg>
-              新しい配牌で待機
+              <span>新しい配牌で待機</span>
             </button>
           </section>
         </div>

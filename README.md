@@ -17,24 +17,26 @@ PCではフォルダ一式を展開し、WebGL 2 対応ブラウザで `index.ht
 
 最初は1局で終了します。Mリーグ設定の自動配牌で、画面下の **… → 対局の長さ** から [半荘](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&match=hanchan) または [東風戦](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&match=tonpu) を選べます。東風戦は東場だけを打つ本作の短縮形式です。
 
-- **同じ山で再生** で東一局から始めます。左上に局・本場・供託を表示します。
+- **条件を変えて東一局から開始** を押すと、左上に局・本場・供託が出ます。理牌や精算から開いたMリーグの単局では、先に **… → 最初から対局の長さを選ぶ** を押してください。
+- [東二局一本場の例](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=16&match=hanchan&matchVersion=2&speed=4&camera=hand&seat=east&serial=2&compare=1)では、手前の北家は東開始、第一打を選ぶ東家は南開始です。**打ち方** では開始席と現在の風を併記します。設定を適用すると東一局から始まるので、今の局に戻るには先にリンクをコピーしてください。
 - **… → 次の局へ進む** で今の局の精算と回収を済ませます。停止中に押すと次局の冒頭で止まります。最終局も親の和了・聴牌で連荘します。
 - 終局時は開始時の席ごとに持ち点、残った供託の配分、順位点、合計ポイントを表示します。
 - **… → この局からのリンクをコピー** で、見ている局の最初から共有できます。連荘中も同じ本場から始まります。終盤のリンクは前の局を順に計算するため、開くまで少し時間がかかります。
 - 判断の比較を開いて **この判断のリンクをコピー** を押すと、その判断で一時停止した状態を共有できます。[東二局三本場で東家の第一打を比べる](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&match=hanchan&matchVersion=2&seed=16&serial=4&compare=1&camera=follow)
+- 指定の局や判断が見つからないときは、左上に理由と再生位置を表示します。
 - 以前のシード付きリンクでは、従来の洗牌で東一局から再生します。新しい配牌で始めると途中の局も共有できます。
 
 ## 競技ルールを変える
 
 通常対局は[Mリーグ設定の自動配牌](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague)で始まります。25,000点持ち、赤五各1枚。東家は開門とドラ表示を確認してから第一自摸を行います。最高位戦とRMU・Aでは手配りと自動配牌を選択できます。
 
-画面下の **… → 競技ルール** から6団体と従来設定を選べます。選んだ後に **同じ山で再生** を押すと、配牌と山の順番を保って打ち直せます。
+画面下の **… → 競技ルール** から6団体と従来設定を選べます。「条件を変えて」で始まるボタンに再生位置が出ます。単局では同じ山でルールを比較できます。
 
 [同じ山で和了点の違いを比べる](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&stage=payment&seed=42&rule=mleague)には、リンク先で日本プロ麻雀連盟・公式に切り替えてください。各団体の1局分の設定です。麻将連合・μリーグの開始点は仮の値です。
 
 ## 聴牌を保つ判断と即立直を試す
 
-Mリーグ設定で、右上の **打ち方 → 雀風** から席とタイプを選び、**聴牌維持と即立直を重視（＋）** をオンにします。初期状態はオフです。設定した席は一向聴や聴牌を保てる打牌を探し、良形への手替わりを待つ場面では即立直を選びます。
+Mリーグ設定で、右上の **打ち方 → 雀風** から席とタイプを選び、**聴牌維持と即立直を重視（＋）** をオンにします。初期状態はオフです。他のルールでは＋を休止し、Mリーグに戻すと指定した席で再び有効になります。設定した席は一向聴や聴牌を保てる打牌を探し、良形への手替わりを待つ場面では即立直を選びます。
 
 西家が九索を自摸した同じ局面で、[五萬を切って黙聴する例](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&stage=sort&rule=mleague&deal=auto&camera=follow&seed=16&strategy=v1.balance.speed.value.defense&compare=67)と[五萬で立直する例](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&stage=sort&rule=mleague&deal=auto&camera=follow&seed=16&strategy=v2.0010.balance.speed.value.defense&compare=67)を見比べられます。
 
