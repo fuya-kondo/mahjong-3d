@@ -610,6 +610,12 @@ main {
 #performanceInfo { font-variant-numeric: tabular-nums; }
 #performanceInfo p { margin: 6px 0 0; }
 #performanceInfo a { display: inline-block; padding: 11px 7px; color: var(--gold); }
+#voiceLog { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #35464e; }
+#voiceLog strong { color: #b7ede2; }
+#voiceLog ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; margin: 6px 0; padding: 0; }
+#voiceLog li { padding: 3px 5px; border-radius: 5px; background: #1b3034; list-style-position: inside; overflow-wrap: anywhere; }
+#voiceLog li::marker, #voiceLog small { color: #acc3c8; }
+#voiceLog small { display: block; font-size: 12px; }
 #frameRate { color: #b7ede2; }
 #machineInfo .interior, #machineInfo summary { cursor: pointer; padding: 10px 0; min-height: 44px; color: var(--gold); }
 #machineInfo .interior { display: flex; align-items: center; }
