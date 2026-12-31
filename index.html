@@ -22,6 +22,15 @@
         <span id="breakdown"></span>
       </div>
     </section>
+    <div id="resultArea">
+      <section id="resultBrief" hidden aria-label="精算結果">
+        <div aria-live="polite" aria-atomic="true">
+          <span id="briefMethod"></span><span id="briefValue"></span>
+          <div id="briefInfo"></div>
+        </div>
+        <button id="resultDetails" type="button" hidden aria-haspopup="dialog" aria-label="精算の詳細">詳細</button>
+      </section>
+    </div>
     <section id="standings" hidden aria-labelledby="matchTitle" aria-live="polite">
       <h2 id="matchTitle"></h2>
       <table>
@@ -404,6 +413,13 @@
       </section>
     </div>
   </main>
+  <dialog id="resultDialog" aria-labelledby="resultTitle">
+    <header>
+      <h2 id="resultTitle">精算の詳細</h2>
+      <button id="closeResult" type="button" autofocus>閉じる</button>
+    </header>
+    <div id="resultContent" tabindex="0"></div>
+  </dialog>
   <dialog id="displayState" open aria-labelledby="displayTitle" aria-describedby="displayHint">
     <div class="preview" role="img" aria-label="麻雀卓の表示例"></div>
     <div class="tiles" aria-hidden="true"><i></i><i></i><i></i></div>

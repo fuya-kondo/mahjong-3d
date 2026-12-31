@@ -110,8 +110,49 @@ main:not([data-hud]):has(#analysis:not([hidden]) #machineInfo:not([hidden])) #pa
   #breakdown { line-height: 1.3; flex-basis: auto; }
   #award:empty { display: none; }
 }
-main:not([data-hud]):has(#inspect[aria-expanded="true"]) #result { display: none; }
+main:not([data-hud]):has(#inspect[aria-expanded="true"]) :is(#result,#resultArea) { display: none; }
 main:has(#playback[hidden]) #result { top: var(--top); }
+/* Fixed views keep the full card in the layout for measurement. */
+#result.condensed,main:has(#result:not([hidden])):has(#resultBrief.mini:not([hidden])) #progress { visibility: hidden; }
+#result[hidden] + #resultArea { display: none; }
+#resultArea {
+  position: absolute; inset: var(--top) var(--right) var(--bottom) var(--left);
+  pointer-events: none;
+}
+#resultBrief:not([hidden]) {
+  position: absolute; display: flex; align-items: center; justify-content: space-between;
+  height: 48px; padding: 0 1px 0 10px;
+  border: 1px solid #d1b27654; border-top: 2px solid #d7b473; border-radius: 3px 3px 10px 10px;
+  background: linear-gradient(110deg,#071d1bfa,#081211ee); box-shadow: 0 6px 15px #0004;
+  color: #fff0d5; font: 600 14px/20px system-ui,sans-serif; font-variant-numeric: tabular-nums;
+}
+#resultBrief > div { min-width: 0; flex: 1; white-space: nowrap; }
+#briefValue { margin-left: 12px; color: #f4d296; font-size: 16px; }
+#briefInfo { color: #d7e8e6; font-size: 12px; line-height: 17px; }
+#resultBrief.mini #briefValue { display: block; margin: 0; font-size: 13px; }
+#resultDetails[hidden] { display: none; }
+#resultDetails:not([hidden]) {
+  pointer-events: auto; flex: none; width: 46px; height: 44px;
+  border: none; border-left: var(--edge-line); background: transparent;
+  border-radius: 0 0 9px; font-size: 13px; color: var(--gold);
+}
+#resultDialog {
+  color-scheme: dark; background: #101c20; color: #edf1ee; border: 1px solid #d1b27670;
+  border-radius: 16px; width: min(400px,92vw); padding: 0; font-size: 14px;
+}
+#resultDialog::backdrop { background: #05090dbb; }
+#resultDialog header {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #ffffff20; padding: 6px 10px 6px 18px;
+}
+#resultDialog h2 { font-size: 17px; margin: 0; }
+#closeResult { min-width: 64px; height: 44px; background: #273439; border-radius: 12px; font-size: 14px; }
+#resultContent { padding: 0 18px 16px; max-height: calc(85dvh - 60px); overflow: auto; overscroll-behavior: contain; }
+#resultContent h3 { font-size: 15px; color: #f2cc85; margin: 14px 0 4px; }
+#resultContent p { margin: 5px 0; padding: 0; text-align: left; font-variant-numeric: tabular-nums; }
+.resultRoles { display: flex; gap: 2px 14px; flex-wrap: wrap; color: #b5d9d6; }
+.resultRoles span { white-space: nowrap; }
+
 button {
   width: 46px; height: 46px;
   display: grid; place-items: center;
@@ -704,6 +745,10 @@ main {
   #progress { font-size: 12px; padding: 5px 10px; gap: 5px; }
   #fps { position: absolute; top: calc(100% + 6px); right: 0; white-space: nowrap; }
 }
+@container (orientation: landscape) and (height <= 400px) {
+  /* The payment caption can wrap, particularly after a robbed kan. */
+  main:has(#result:not([hidden])) #progress { line-height: 1.4; padding-block: 4px; }
+}
 @media (max-width: 480px) {
   #displayOptions:not([hidden]), #editStyles { width:44px; }
   #editStyles { font-size:12px; gap:1px; }
@@ -911,7 +956,7 @@ main {
 /* Keep the inspector's open state, but release its space on the table.
    Startup and graphics recovery dialogs are independent of these controls. */
 main[data-hud] :is(#progress,#graphics,#camera,#analysis),
-main[data-hud="hidden"] :is(#playback,#result,#graphicsMessage),
+main[data-hud="hidden"] :is(#playback,#result,#resultArea,#graphicsMessage),
 main[data-hud="simple"] #transport > :not(#play) { display: none; }
 main[data-hud="simple"] { --rows: 54px; }
 main[data-hud="simple"] #transport { width: fit-content; right: auto; }
