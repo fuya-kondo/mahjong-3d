@@ -543,6 +543,8 @@ main {
 }
 #audioDetails svg:last-child { margin-left: auto; width: 16px; }
 #mixer [role=status] { color: #ffcba0; font-size: 12px; }
+/* Keep sticky comparison controls below the open style editor. */
+#analysis[inert] { isolation: isolate; }
 #analysis:not([hidden]) {
   display: flex;
   flex-direction: column;
