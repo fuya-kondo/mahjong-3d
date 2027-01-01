@@ -964,7 +964,9 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
   #cameraMenu { bottom: calc(100% + 66px); }
 }
 @container (orientation: landscape) and (width >= 740px) and (height <= 560px) {
-  main:not([data-hud]):has(#viewMode option[value="follow"]:checked) #transport {
+  /* The inspector uses the left column down to the playback row. Keep
+     sound and replay in that row so they cannot cover its return button. */
+  main:has(#viewMode option[value="follow"]:checked):not([data-hud], :has(#analysis:not([hidden]))) #transport {
     --extras-display: flex; --rows: 110px;
   }
 }
