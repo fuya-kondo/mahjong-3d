@@ -13,6 +13,10 @@
 
 PCではフォルダ一式を展開し、WebGL 2 対応ブラウザで `index.html` を開くとオフラインでも再生できます。
 
+## 卓内で牌が積み上がる様子を見る
+
+[回転盤からの収集をシネマで見る](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=49&stage=autoCollect&camera=cinema&skeleton=1&speed=1)と、磁石で反転した牌がベルトを進み、二段に重なって押し出される様子を見られます。単局の自動配牌で **シネマ** と **卓内の透視** を選ぶと、最初は王牌を作る側を、終盤は最後の列を作る側を固定カメラで映します。左上の「東側」などが映している方位です。四辺を通して見るには **俯瞰** を選んでください。
+
 ## 直前の一手を見る
 
 単局の観戦中に **… → 直前の一手を見る** を押すと、打牌や鳴き、和了の流れを見返せます。[赤五萬で放銃した局の精算](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=324&camera=follow&stage=payment&speed=0.5)を開き、牌の回収が始まる前に試してみてください。
