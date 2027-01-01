@@ -415,6 +415,7 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
   font-size: 13px; font-weight: 600;
 }
 .interiorSwitch { padding: 0 10px 0 8px; cursor: pointer; }
+.interiorSwitch small { display: block; }
 #cameraMenu small { color: #b8c8c8; font-size: 12px; font-weight: 400; }
 #cameraInterior {
   appearance: none; margin: 0 0 0 auto; cursor: pointer;
@@ -452,7 +453,7 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
   }
   .cameraMoves { grid-template-columns: 1fr; }
   .interiorSwitch { gap: 5px; padding-inline: 5px; white-space: nowrap; }
-  .interiorSwitch small { display: none; }
+  #cameraMenu:has(.viewRow) .interiorSwitch small span { display: none; }
   #favoriteViews {
     grid-area: 1 / 2 / 3 / 3; padding-left: 6px; border-top: none; border-left: var(--edge-line);
   }
@@ -729,6 +730,7 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
 #frameRate { color: #b7ede2; }
 #machineInfo .interior, #machineInfo summary { cursor: pointer; padding: 10px 0; min-height: 44px; color: var(--gold); }
 #machineInfo .interior { display: flex; align-items: center; }
+#machineInfo .interior small { margin-left: 8px; font-size: 12px; color: #b8c8c8; }
 #machineInfo summary { border-top: var(--edge-line); padding-inline: 7px; }
 #analysis table { width: 100%; border-spacing: 0; text-align: right; }
 #analysis th, #analysis td { padding: 2px 6px; border-top: 1px solid #ffffff12; }
@@ -1221,6 +1223,16 @@ body:has(#quality[open]) main:has(#analysis:not([hidden])) > #table {
 #soundSettings .soundRow:last-child { border-bottom: 0; }
 #quality #initialCamera { width: min(62%,205px); }
 #quality #cameraHint { margin: 12px 20px 0; }
+/* Keep the seat and lens together above the startup cutaway on short screens. */
+@container editor (min-width: 440px) and (max-height: 560px) {
+  #quality .cameraStart:has(label:not([hidden]) #initialSeat) {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 16px; margin-inline: 20px;
+  }
+  #quality .cameraStart:has(label:not([hidden]) #initialSeat) label { margin: 0; }
+  #quality #cameraSettings label { padding-block: 5px; min-height: 54px; }
+  #quality #initialSeat { width: min(58%,114px); }
+  #quality #cameraHint { margin-top: 6px; }
+}
 #quality #cameraSettings strong, .operationGuide strong { color: var(--gold); }
 #quality #cameraSettings section small { margin-top: 6px; }
 #favoriteList { display: grid; gap: 6px; margin: 13px 0; }

@@ -216,7 +216,7 @@
           <section id="machineInfo" aria-label="卓内" hidden>
             <span id="machineAnnouncement" class="sr-only" role="status"></span>
             <output id="inventory" aria-live="off"></output>
-            <label class="interior"><input type="checkbox" checked id="skeleton">透視</label>
+            <label class="interior"><input type="checkbox" checked id="skeleton">透視<small>今回のみ</small></label>
             <details>
               <summary>機構別の調整</summary>
               <div id="mechanism">
@@ -408,7 +408,7 @@
         </div>
         <label class="interiorSwitch">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-          卓内の透視 <small>洗牌・牌山形成時</small>
+          <span>卓内の透視<small><span>洗牌・牌山形成時　</span>今回のみ</small></span>
           <input id="cameraInterior" type="checkbox" role="switch" checked>
         </label>
         <div id="favoriteViews" role="group" aria-label="お気に入り視点">
