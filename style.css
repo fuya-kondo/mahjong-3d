@@ -615,21 +615,36 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
 #regularOptions #applyRule { background: var(--gold); color: #17232a; justify-content: center; margin-top: 4px; }
 #currentGame { color: var(--gold); font-size: 14px; }
 #mixer:not([hidden]) {
-  display: grid; grid-template-columns: 1fr 40px; align-items: center;
-  padding: 8px 16px; gap: 0 10px; accent-color: var(--gold);
+  display: grid; align-items: center; accent-color: var(--gold);
+  grid-template-columns: 1fr 1.25fr; padding: 8px 12px 6px; gap: 0 6px;
+  border-radius: 16px; background: #101b21fa;
 }
-#mixer label { display: flex; gap: 10px; min-height: 44px; align-items: center; }
-#mixer label:last-of-type, #mixer [role=status] { grid-column: 1 / -1; }
+#saveHint {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; line-height: 20px; color: #a5e3d4;
+}
+#saveHint span:last-child { color: #bed0d2; }
+#mixer:has(#audioTemporary:not([hidden])) #saveHint span:first-child { display: none; }
+#mixer label { display: flex; min-height: 44px; align-items: center; }
 #mixer input { margin: 0; cursor: pointer; }
-#volume { width: 138px; }
 #speech { width: 18px; height: 18px; }
 #loudness { text-align: right; color: var(--gold); font-variant-numeric: tabular-nums; }
-#audioDetails {
-  grid-column: 1 / -1; padding: 0 4px; gap: 10px;
-  border-radius: 0; border-top: var(--edge-line); color: var(--gold);
-}
+#audioDetails { color: var(--gold); }
 #audioDetails svg:last-child { margin-left: auto; width: 16px; }
-#mixer [role=status] { color: #ffcba0; font-size: 12px; }
+#mixer [role=status] { grid-column: 1 / -1; color: #ffcba0; font-size: 12px; }
+#mixer .volumeRow { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; }
+#mixer #volume { min-width: 0; flex: 1; height: 44px; touch-action: none; }
+#mixer #loudness { width: 70px; }
+#mixer #loudness.muted { font-size: 12px; }
+#mixer > label { grid-column: 1; gap: 8px; cursor: pointer; justify-content: center; }
+#mixer > label, #mixer #audioDetails {
+  min-height: 44px; border: var(--edge-line); border-radius: 10px; font-size: 13px;
+  background: #ffffff06;
+}
+#mixer label:has(#speech:checked) { background: #163932; color: #a0ecdb; border-color: #457a71; }
+#mixer #speech { accent-color: #97decc; }
+#mixer #audioDetails { grid-column: 2; padding-inline: 10px; gap: 2px; }
+#mixer [role=status]:not([hidden]) { margin-top: 6px; }
 /* Keep sticky comparison controls below the open style editor. */
 #analysis[inert] { isolation: isolate; }
 #analysis:not([hidden]) {
@@ -1182,6 +1197,13 @@ body:has(#quality[open]) main:has(#analysis:not([hidden])) > #table {
 #quality input:checked { background: var(--mint); }
 #quality input:checked::after { left: 23px; background: #12332f; }
 #quality #soundSettings { padding: 0 20px 8px; }
+#soundSettings .saveScope {
+  border-bottom: 1px solid var(--line); padding: 12px 0;
+  display: grid; gap: 3px; line-height: 1.5;
+}
+#soundSettings .saveScope strong { color: var(--mint); }
+#soundSettings .saveScope small { font-size: 13px; color: #c7d6d6; }
+#quality #soundSettings [data-sound=voiceMode] { max-width: 47%; }
 #soundSettings .balance {
   display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
   margin: 14px 0 4px; color: var(--gold);
@@ -1191,13 +1213,11 @@ body:has(#quality[open]) main:has(#analysis:not([hidden])) > #table {
   display: grid; align-items: center; grid-template-columns: 91px 1fr 42px; gap: 9px;
   min-height: 46px; border-bottom: 1px solid var(--line);
 }
-#quality .soundRow label { border: 0; font-size: 13px; }
+#quality #soundSettings .soundRow label { min-height: 44px; padding: 0; border: 0; font-size: 13px; }
 #soundSettings input[type=range] {
   width: 100%; height: 44px; margin: 0; min-width: 0; accent-color: var(--mint); cursor: pointer;
 }
 #soundSettings output { color: var(--mint); text-align: right; font-variant-numeric: tabular-nums; }
-#soundSettings #level-master { accent-color: var(--gold); }
-#soundSettings #level-master + output { color: var(--gold); }
 #soundSettings .soundRow:last-child { border-bottom: 0; }
 #quality #initialCamera { width: min(62%,205px); }
 #quality #cameraHint { margin: 12px 20px 0; }

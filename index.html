@@ -293,12 +293,15 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
             </button>
             <section id="mixer" class="optionsPanel" aria-label="音の設定" hidden>
-              <label>音量 <input id="volume" type="range" min="0" max="100" value="0" step="1"></label>
-              <output id="loudness" for="volume" aria-live="off">0%</output>
-              <label><input type="checkbox" id="speech" checked> リーチ・ポン・チー・カン・ロン・ツモの発声</label>
+              <small id="saveHint"><span>音量・発声は自動保存</span><span>次回は消音</span></small>
+              <div class="volumeRow">
+                <label for="volume">音量</label>
+                <input id="volume" type="range" min="0" max="100" value="0" step="1" aria-label="全体音量" aria-describedby="saveHint">
+                <output id="loudness" for="volume" aria-live="off">解除時 45%</output>
+              </div>
+              <label><input type="checkbox" id="speech" aria-label="発声（リーチ・ポン・チー・カン・ロン・ツモ）" aria-describedby="saveHint" checked>発声</label>
               <button id="audioDetails" type="button" aria-haspopup="dialog">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v8m0 4v6m7-18v3m0 4v11m7-18v10m0 4v4M2 13h6m1-5h6m1 7h6"/></svg>
-                音の種類別に調整
+                サウンド設定
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </button>
               <span id="audioError" role="status" hidden>音を再生できません。もう一度お試しください。</span>
