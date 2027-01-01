@@ -19,6 +19,8 @@ PCではフォルダ一式を展開し、WebGL 2 対応ブラウザで `index.ht
 
 ## 打牌の理由を比べる
 
+新しいMリーグ対局で雀風を指定していない席は、二向聴で受け入れが同じとき、一向聴に進んだ後の広さも比べます。北家の第6打では、[先読みで五萬切り](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=427&stage=auto&camera=follow&compare=30&aiVersion=2)を選びます。[以前の八萬切り](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=427&stage=auto&camera=follow&compare=30)と比べると、有効牌を引いた後の受け入れは平均8.33枚から13.47枚に増えます。以前の共有リンクでは元の打牌を再現します。
+
 **表示 → 検証 → 比較** で、金色の「実際の選択」と4タイプの試算を見比べられます。[赤五萬と西のどちらを切るか](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=324&stage=auto&camera=follow&compare=32)では、同評価の2種から抽選で赤五萬を切りました。4タイプは赤五萬を残すために西を選びます。
 
 [ドラの一筒を切る例](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=170&stage=auto&camera=follow&compare=28)では、速度重視だけが先に一筒を選び、他の3タイプは現物を優先して一索から一筒に変えます。**元の対局に戻る** で観戦を続けられます。
