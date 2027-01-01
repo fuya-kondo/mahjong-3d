@@ -17,6 +17,12 @@ PCではフォルダ一式を展開し、WebGL 2 対応ブラウザで `index.ht
 
 [回転盤からの収集をシネマで見る](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=49&stage=autoCollect&camera=cinema&skeleton=1&speed=1)と、磁石で反転した牌がベルトを進み、二段に重なって押し出される様子を見られます。単局の自動配牌で **シネマ** と **卓内の透視** を選ぶと、最初は王牌を作る側を、終盤は最後の列を作る側を固定カメラで映します。左上の「東側」などが映している方位です。四辺を通して見るには **俯瞰** を選んでください。
 
+## 打牌の理由を比べる
+
+**表示 → 検証 → 比較** で、金色の「実際の選択」と4タイプの試算を見比べられます。[赤五萬と西のどちらを切るか](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=324&stage=auto&camera=follow&compare=32)では、同評価の2種から抽選で赤五萬を切りました。4タイプは赤五萬を残すために西を選びます。
+
+[ドラの一筒を切る例](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=170&stage=auto&camera=follow&compare=28)では、速度重視だけが先に一筒を選び、他の3タイプは現物を優先して一索から一筒に変えます。**元の対局に戻る** で観戦を続けられます。
+
 ## 直前の一手を見る
 
 単局の観戦中に **… → 直前の一手を見る** を押すと、打牌や鳴き、和了の流れを見返せます。[赤五萬で放銃した局の精算](https://fuya-kondo.github.io/mahjong-3d/?scenario=random&rule=mleague&seed=324&camera=follow&stage=payment&speed=0.5)を開き、牌の回収が始まる前に試してみてください。

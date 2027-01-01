@@ -679,10 +679,15 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
 #leaveComparison:not([hidden]) { width:100%; flex:none; margin-top:5px; color:var(--gold); }
 #actualDecision { color:#ffe3a9; background:#493b26; border-radius:8px; }
 .compareHeading { padding:7px 7px 4px; font-size:12px; color:#a9c4c8; }
-#actualDecision > div > div, #strategyLines summary {
+#actualDecision > div > div, #strategyLines > div > div, #strategyLines summary {
   display:grid; grid-template-columns:72px 1fr auto; padding:8px 7px; gap:4px; line-height:1.4;
 }
-#strategyLines details { border-top:var(--edge-line); }
+#strategyLines > * { border-top:var(--edge-line); }
+#strategyLines > div { background:#142829; }
+#compareInfo .choiceReason {
+  margin:0; padding:0 7px 6px; line-height:1.5; font-size:12px; text-align:left; text-wrap:balance;
+}
+#strategyLines .choiceReason { color:#c5e9df; }
 #strategyLines summary { cursor:pointer; list-style:none; }
 #strategyLines summary::-webkit-details-marker { display:none; }
 #strategyLines summary::after { content:'＋'; color:#9fb9bb; }
@@ -690,7 +695,7 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
 #strategyLines span { color:#a8e3d7; }
 #strategyLines small { text-wrap:balance; }
 #compareInfo small { display:block; padding:0 5px 7px 83px; margin-top:-5px; color:#bdcece; font-size:12px; }
-#reviewHand { margin-top:5px; border-top:var(--edge-line); }
+#reviewHand { margin-top:3px; border-top:var(--edge-line); }
 #reviewHand summary { padding:11px 6px; color:var(--gold); cursor:pointer; }
 #reviewHand div { white-space:pre-line; line-height:1.65; padding:0 7px 6px; font-size:12px; }
 #analysisBody {
@@ -911,13 +916,13 @@ main:has(#moveDialog[open]) > :not(canvas,#moveDialog) { opacity: 0; }
     }
   }
 }
-/* With two full-width docks, scroll the tabs with the list instead of
-   squeezing the previous/next buttons into a fraction of a row. */
-@container (width < 400px) and (height < 494px) {
+/* On short screens, let the tabs scroll away to free space for the reasons. */
+@container (height < 660px) {
   #analysis:not([hidden]):has(#compareInfo:not([hidden])) {
     overflow-y: auto; scrollbar-width: thin; scrollbar-color: #607774 transparent; overscroll-behavior: contain;
     & #inspection, & #inspection > div { gap: 2px; }
     & #analysisBody { overflow: visible; flex: none; }
+    & #leaveComparison { position:sticky; bottom:0; }
   }
 }
 @media (max-height: 350px) {
